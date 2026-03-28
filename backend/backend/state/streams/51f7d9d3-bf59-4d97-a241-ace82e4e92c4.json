@@ -1,0 +1,5193 @@
+[
+  {
+    "event_type": "agent_message",
+    "agent": "interpreter",
+    "step_id": null,
+    "data": {
+      "message": "Analyzing request: \"onboard midhun in aiml engineer role from cse department : midhunixd@gmail.com\"\nGenerating execution plan..."
+    },
+    "timestamp": "2026-03-28T13:03:56.387850+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "interpreter",
+    "step_id": null,
+    "data": {
+      "active": true,
+      "action": "Generating plan"
+    },
+    "timestamp": "2026-03-28T13:03:56.395174+00:00"
+  },
+  {
+    "event_type": "plan",
+    "agent": "interpreter",
+    "step_id": null,
+    "data": {
+      "steps": [
+        {
+          "step_id": 1,
+          "name": "Create HR record for Midhun",
+          "tool_name": "create_hr_account_tool",
+          "parameters": {
+            "name": "Midhun",
+            "email": "midhunixd@gmail.com",
+            "role": "AI/ML Engineer",
+            "department": "CSE",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 2,
+          "name": "Create company email for Midhun",
+          "tool_name": "create_email_account",
+          "parameters": {
+            "employee_name": "Midhun",
+            "employee_email": "midhunixd@gmail.com",
+            "department": "CSE",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [
+            1
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 3,
+          "name": "Schedule onboarding meeting for Midhun",
+          "tool_name": "schedule_meeting_tool",
+          "parameters": {
+            "name": "Midhun",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4",
+            "meeting_time": "Next Monday 09:00 AM"
+          },
+          "depends_on": [
+            1
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 4,
+          "name": "Retrieve onboarding meeting link and time",
+          "tool_name": "get_workflow_context_tool",
+          "parameters": {
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [
+            3
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 5,
+          "name": "Find buddy for Midhun",
+          "tool_name": "execute_sql",
+          "parameters": {
+            "query": "SELECT name, email, role, department FROM employees WHERE LOWER(department) = LOWER('CSE') AND status = 'ACTIVE' AND LOWER(name) != LOWER('Midhun') ORDER BY created_at ASC LIMIT 1",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [
+            1
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 6,
+          "name": "Assign buddy to Midhun",
+          "tool_name": "execute_sql",
+          "parameters": {
+            "query": "UPDATE employees SET buddy = '<buddy_name>', updated_at = NOW() WHERE LOWER(name) = LOWER('Midhun')",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [
+            5
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 7,
+          "name": "Send onboarding email to Midhun",
+          "tool_name": "send_onboarding_email_tool",
+          "parameters": {
+            "employee_name": "Midhun",
+            "employee_email": "midhunixd@gmail.com",
+            "company_email": "",
+            "buddy_name": "",
+            "buddy_email": "",
+            "meeting_link": "",
+            "meeting_time": "Next Monday 09:00 AM",
+            "role": "AI/ML Engineer",
+            "department": "CSE",
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+          },
+          "depends_on": [
+            2,
+            4,
+            6
+          ],
+          "assigned_agent": "execution",
+          "fallback": "RETRY"
+        },
+        {
+          "step_id": 8,
+          "name": "Log onboarding completion",
+          "tool_name": "log_audit_entry",
+          "parameters": {
+            "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4",
+            "decision": "COMPLETED",
+            "reason": "Midhun onboarding workflow completed successfully.",
+            "action_taken": "All onboarding steps finished and email sent.",
+            "agent_name": "execution",
+            "tool_name": "log_audit_entry",
+            "status": "completed"
+          },
+          "depends_on": [
+            7
+          ],
+          "assigned_agent": "execution",
+          "fallback": "SKIP"
+        }
+      ],
+      "total": 8
+    },
+    "timestamp": "2026-03-28T13:04:31.212469+00:00"
+  },
+  {
+    "event_type": "agent_message",
+    "agent": "interpreter",
+    "step_id": null,
+    "data": {
+      "message": "\u2705 Plan generated: 8 steps identified. Beginning execution..."
+    },
+    "timestamp": "2026-03-28T13:04:31.227668+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "interpreter",
+    "step_id": null,
+    "data": {
+      "active": false
+    },
+    "timestamp": "2026-03-28T13:04:31.252375+00:00"
+  },
+  {
+    "event_type": "step_start",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "step_id": 1,
+      "name": "Create HR record for Midhun",
+      "tool": "create_hr_account_tool",
+      "parameters": {
+        "name": "Midhun",
+        "email": "midhunixd@gmail.com",
+        "role": "AI/ML Engineer",
+        "department": "CSE",
+        "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+      }
+    },
+    "timestamp": "2026-03-28T13:04:57.901347+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "execution",
+    "step_id": null,
+    "data": {
+      "active": true,
+      "action": "create_hr_account_tool: Create HR record for Midhun"
+    },
+    "timestamp": "2026-03-28T13:04:57.936121+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "active": true,
+      "action": "Resolving context for create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:04:57.991738+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.048638+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.076859+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.095152+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "resolved",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.111125+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "_parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.145077+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.161440+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " {\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.191621+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.214022+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.235870+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "name",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.256931+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.281110+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.304772+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "M",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.318800+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.350399+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "un",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.382131+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.414698+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.431762+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.454621+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.477297+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.503981+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.524046+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "m",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.547984+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.556262+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "unix",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.591948+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "d",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.615682+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "@gmail",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.635279+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": ".com",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.655189+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.683534+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.707060+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.729515+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "role",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.752573+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.769201+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.799467+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "AI",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.822055+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "/",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.845808+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "ML",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.863803+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " Engineer",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.883070+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.903772+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.934551+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.954577+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "department",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:01.980045+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.000643+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.027047+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "C",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.049649+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "SE",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.067197+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.100194+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.122107+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " },\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.144120+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.165730+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.193691+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "context",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.210045+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "_updates",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.230432+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.261618+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " {},\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.282350+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.311933+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.335617+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "missing",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.355922+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "_required",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.383145+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.403480+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " [],\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.423366+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.450646+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.466437+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "reason",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.498462+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.522829+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.547544+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "All",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.568395+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.590224+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " are",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.610073+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " already",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.631921+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " provided",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.660077+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " in",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.676290+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " current",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.708336+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.733701+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": ";",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.757535+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " no",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.780550+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " missing",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.801507+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": " data",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.827854+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": ".\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.849574+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "chunk": "}",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:05:02.877330+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "context_handler",
+    "step_id": "1",
+    "data": {
+      "active": false
+    },
+    "timestamp": "2026-03-28T13:05:02.906602+00:00"
+  },
+  {
+    "event_type": "tool_call",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "tool": "create_hr_account_tool",
+      "parameters": {
+        "name": "Midhun",
+        "email": "midhunixd@gmail.com",
+        "role": "AI/ML Engineer",
+        "department": "CSE",
+        "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+      },
+      "attempt": 1
+    },
+    "timestamp": "2026-03-28T13:05:02.929783+00:00"
+  },
+  {
+    "event_type": "agent_tool_start",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "tool": "create_hr_account_tool",
+      "input": ""
+    },
+    "timestamp": "2026-03-28T13:05:05.158292+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.412075+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.440234+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.471230+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "status",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.499320+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.531079+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.563469+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "SUCCESS",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.596629+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.631537+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.659453+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.691834+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "tool",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.723063+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_called",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.757679+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.787811+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.814382+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "create",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.846644+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_hr",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.889010+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_account",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.909181+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_tool",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.957044+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:08.988759+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.021444+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.052652+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "output",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.086348+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.116460+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " {\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.156987+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.193337+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.233683+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "employee",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.268391+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_id",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.306762+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.343073+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.374587+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "EMP",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.407094+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "-",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.440834+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "674",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.470220+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "2",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.503023+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.536219+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.566383+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.596601+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "employee",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.615007+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_db",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.642672+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "_id",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.678916+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.706752+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.735814+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "a",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.765536+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "126",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.793922+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "fe",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.820618+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "0",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.850779+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "f",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.877755+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "-c",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.908321+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "33",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.935514+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "c",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.960741+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "-",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:09.991671+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "462",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.021809+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "5",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.048387+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "-",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.072794+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "9",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.102652+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "b",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.131258+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "92",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.156040+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "-",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.182712+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "78",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.213691+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "f",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.235120+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "961",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.264917+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "4",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.285812+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "e",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.322086+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "80",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.350746+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "ab",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.376067+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.402092+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.417859+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.449551+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "name",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.484948+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.511174+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.537395+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "M",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.565195+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "idh",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.593624+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "un",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.622602+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.641373+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.679807+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.708190+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "email",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.721284+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.759131+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.784894+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "m",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.820357+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "idh",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.849136+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "unix",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.865236+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "d",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.901753+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "@gmail",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.928567+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": ".com",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.958480+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:10.985301+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.013935+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.040510+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "role",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.063474+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.098823+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.126198+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "AI",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.155964+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "/",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.182617+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "ML",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.211485+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " Engineer",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.232463+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.266989+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "   ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.294399+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.320916+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "department",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.351489+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.380057+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.409930+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "C",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.437875+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "SE",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.466142+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\"\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.485941+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.534739+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " },\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.579219+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.632222+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.669728+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "error",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.714921+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.756164+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": " null",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.790738+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "\n",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.826863+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "chunk": "}",
+      "tool_context": "create_hr_account_tool"
+    },
+    "timestamp": "2026-03-28T13:05:11.865588+00:00"
+  },
+  {
+    "event_type": "tool_result",
+    "agent": "execution",
+    "step_id": "1",
+    "data": {
+      "status": "SUCCESS",
+      "tool_called": "create_hr_account_tool",
+      "output": {
+        "employee_id": "EMP-6742",
+        "employee_db_id": "a126fe0f-c33c-4625-9b92-78f9614e80ab",
+        "name": "Midhun",
+        "email": "midhunixd@gmail.com",
+        "role": "AI/ML Engineer",
+        "department": "CSE"
+      },
+      "error": null
+    },
+    "timestamp": "2026-03-28T13:05:11.906230+00:00"
+  },
+  {
+    "event_type": "agent_message",
+    "agent": "verification",
+    "step_id": "1",
+    "data": {
+      "verdict": "VERIFIED",
+      "reason": "Deterministic: success=true and no error fields",
+      "confidence": 1.0,
+      "message": "\u2705 create_hr_account_tool verified (deterministic bypass)"
+    },
+    "timestamp": "2026-03-28T13:05:11.978710+00:00"
+  },
+  {
+    "event_type": "step_complete",
+    "agent": "verification",
+    "step_id": "1",
+    "data": {
+      "step_id": 1,
+      "name": "Create HR record for Midhun",
+      "output": {
+        "employee_id": "EMP-6742",
+        "employee_db_id": "a126fe0f-c33c-4625-9b92-78f9614e80ab",
+        "name": "Midhun",
+        "email": "midhunixd@gmail.com",
+        "role": "AI/ML Engineer",
+        "department": "CSE"
+      }
+    },
+    "timestamp": "2026-03-28T13:05:12.033659+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "execution",
+    "step_id": null,
+    "data": {
+      "active": false
+    },
+    "timestamp": "2026-03-28T13:05:12.081740+00:00"
+  },
+  {
+    "event_type": "step_start",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "step_id": 2,
+      "name": "Create company email for Midhun",
+      "tool": "create_email_account",
+      "parameters": {
+        "employee_name": "Midhun",
+        "employee_email": "midhunixd@gmail.com",
+        "department": "CSE",
+        "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+      }
+    },
+    "timestamp": "2026-03-28T13:05:25.972075+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "execution",
+    "step_id": null,
+    "data": {
+      "active": true,
+      "action": "create_email_account: Create company email for Midhun"
+    },
+    "timestamp": "2026-03-28T13:05:26.019481+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "active": true,
+      "action": "Resolving context for create_email_account"
+    },
+    "timestamp": "2026-03-28T13:05:26.062912+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.584202+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.626722+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.663914+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "resolved",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.692485+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "_parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.714821+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.753168+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " {\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.780576+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.808836+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.841659+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "employee",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.869794+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "_name",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.901623+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.933254+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.963333+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "M",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:02.992253+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.020773+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "un",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.044552+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.075778+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.107871+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.134497+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "employee",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.163325+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "_email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.192455+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.220229+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.247012+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "m",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.276656+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.301775+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "unix",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.331953+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "d",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.348183+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "@gmail",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.392835+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": ".com",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.416764+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.446641+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.482461+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.508240+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "department",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.540076+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.572162+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.600564+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "C",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.620065+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "SE",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.651163+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.688312+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.723212+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " },\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.747330+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.781503+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.812312+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "context",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.842394+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "_updates",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.871249+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.890243+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " {},\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.930150+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.953920+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:03.988601+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "missing",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.017371+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "_required",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.049126+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.077599+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " [],\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.105358+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.134457+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.161929+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "reason",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.191977+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.222130+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.242879+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "All",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.281528+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.309476+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " are",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.339559+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " already",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.372722+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " provided",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.401861+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " in",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.429584+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " current",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.461537+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.493519+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": ";",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.523437+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " no",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.552418+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " missing",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.580738+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": " data",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.610699+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": ".\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.639354+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "chunk": "}",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:06:04.668371+00:00"
+  },
+  {
+    "event_type": "agent_active",
+    "agent": "context_handler",
+    "step_id": "2",
+    "data": {
+      "active": false
+    },
+    "timestamp": "2026-03-28T13:06:04.700250+00:00"
+  },
+  {
+    "event_type": "tool_call",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "tool": "create_email_account",
+      "parameters": {
+        "employee_name": "Midhun",
+        "employee_email": "midhunixd@gmail.com",
+        "department": "CSE",
+        "workflow_id": "51f7d9d3-bf59-4d97-a241-ace82e4e92c4"
+      },
+      "attempt": 1
+    },
+    "timestamp": "2026-03-28T13:06:04.732373+00:00"
+  },
+  {
+    "event_type": "agent_tool_start",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "tool": "create_email_account",
+      "input": ""
+    },
+    "timestamp": "2026-03-28T13:06:07.449771+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.716184+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.761591+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.799645+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "status",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.829754+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.859878+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.891051+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "FAIL",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.923345+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "URE",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.958742+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:03.986688+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.018220+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.050232+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "tool",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.081677+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "_called",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.113361+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.143329+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.160940+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "create",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.198665+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "_email",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.226097+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "_account",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.265771+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.294618+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.318916+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.350795+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "output",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.387088+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.414594+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " null",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.454642+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": ",\n",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.478427+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.513515+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.548175+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "error",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.580782+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.606640+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.638376+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": "AD",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.670344+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "chunk": " sync",
+      "tool_context": "create_email_account"
+    },
+    "timestamp": "2026-03-28T13:07:04.707904+00:00"
+  },
+  {
+    "event_type": "tool_result",
+    "agent": "execution",
+    "step_id": "2",
+    "data": {
+      "status": "FAILURE",
+      "error": "Agent execution API call timed out after 60s."
+    },
+    "timestamp": "2026-03-28T13:07:04.740487+00:00"
+  },
+  {
+    "event_type": "agent_message",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "message": "Verifying output of: create_email_account..."
+    },
+    "timestamp": "2026-03-28T13:07:04.770006+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.377598+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.428935+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.458829+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "ver",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.495240+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "dict",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.520740+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.558223+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.589634+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "FAILED",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.615586+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.653117+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.684902+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.716537+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "confidence",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.749655+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.782077+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.809264+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "0",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.837367+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": ".",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.874947+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "95",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.900031+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": ",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.938344+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.963650+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:06.997202+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "reason",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.026810+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.059586+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.090747+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "Output",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.122686+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " indicates",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.154509+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " a",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.197046+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " timeout",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.223905+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " error",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.262805+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " with",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.287202+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " no",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.315165+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.348652+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ID",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.384762+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " or",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.421763+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " success",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.442448+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " confirmation",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.473944+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " present",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.505670+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": ".\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.537676+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.574953+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.601608+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "suggest",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.640351+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "ed",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.665182+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "_re",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.697402+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "covery",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.738970+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.761001+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.792865+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "RE",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.837705+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "TRY",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.858177+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.901024+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "chunk": "}",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:07.931589+00:00"
+  },
+  {
+    "event_type": "agent_message",
+    "agent": "verification",
+    "step_id": "2",
+    "data": {
+      "verdict": "FAILED",
+      "reason": "Output indicates a timeout error with no email ID or success confirmation present.",
+      "confidence": 0.95
+    },
+    "timestamp": "2026-03-28T13:07:07.968984+00:00"
+  },
+  {
+    "event_type": "recovery",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "message": "Failure detected on: Create company email for Midhun. Analyzing recovery... (attempt 1/2)"
+    },
+    "timestamp": "2026-03-28T13:07:08.003212+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "{\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:10.889621+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:10.942762+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:10.974438+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "action",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.023183+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.054175+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.094174+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ESC",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.118128+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "AL",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.150244+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ATE",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.182249+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.225167+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:11.256775+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.094158+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "reason",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.143762+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.179214+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.213360+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "Create",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.248628+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.282691+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " account",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.316095+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " operation",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.350309+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " timed",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.382314+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " out",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.416038+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " and",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.450753+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " did",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.482019+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " not",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.506197+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " provide",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.540778+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " a",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.583555+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " confirmation",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.602142+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " or",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.634279+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.681890+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ID",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.714732+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": ",",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.745087+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " requiring",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.782782+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " manual",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.817669+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " IT",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.840728+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " intervention",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.885339+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": ".\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.918285+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.936902+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:12.983578+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "modified",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.019692+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.052519+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.086299+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " null",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.123921+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": ",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.143469+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.187477+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.222932+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "es",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.256852+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "cal",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.292333+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ation",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.326826+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_tool",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.349967+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.393235+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.426079+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "es",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.461883+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "cal",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.494202+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ate",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.527612+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_to",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.565611+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_it",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.600107+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_tool",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.634443+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.666702+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.699794+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.731795+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "es",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.771675+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "cal",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.804594+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ation",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.835121+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_parameters",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.873746+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.906944+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " {\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.938522+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:13.970120+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.010229+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "issue",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.032720+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.078640+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.112473+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "create",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.149450+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_email",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.176430+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_account",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.208741+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " failed",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.241141+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " due",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.273269+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " to",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.319449+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " timeout",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.353289+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " for",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.385066+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " M",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.420372+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.455322+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "un",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.480367+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " [",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.524606+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "step",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.559600+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.595816+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "2",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.623910+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "]\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.665276+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.699294+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.732599+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "employee",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.767459+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_name",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.799156+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.830875+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.863115+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "M",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.907299+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "idh",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.945861+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "un",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:14.978814+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\",\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.013576+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "   ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.038407+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.086840+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "workflow",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.118613+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "_id",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.163784+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\":",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.197687+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " \"",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.233663+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "51",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.260478+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "f",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.303683+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "7",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.338529+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "d",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.370463+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "9",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.402540+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "d",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.447339+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "3",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.482190+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "-b",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.514184+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "f",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.562081+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "59",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.609507+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "-",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.648657+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "4",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.684455+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "d",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.720958+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "97",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.758927+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "-a",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.800453+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "241",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.848624+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "-",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.880235+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "ace",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.928488+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "82",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:15.960369+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "e",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.008074+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "4",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.039912+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "e",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.087767+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "92",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.135938+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "c",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.187282+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "4",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.231889+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": "\"\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.279964+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.327873+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " },\n",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.375585+00:00"
+  },
+  {
+    "event_type": "token_stream",
+    "agent": "recovery",
+    "step_id": "2",
+    "data": {
+      "chunk": " ",
+      "tool_context": null
+    },
+    "timestamp": "2026-03-28T13:07:16.407475+00:00"
+  }
+]
