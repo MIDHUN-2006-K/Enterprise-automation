@@ -7,7 +7,7 @@ const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const SCENARIOS = [
   {
-
+    icon: "🚀",
     title: "Employee Onboarding",
     desc: "Full autonomous onboarding: HR account, email, JIRA, buddy assignment, orientation, welcome email.",
     request: "Onboard Priya Sharma as a new Software Engineer in the Engineering department. Her email is priya.sharma@company.com.",
@@ -18,14 +18,14 @@ const SCENARIOS = [
     trigger: "employee_onboarding",
   },
   {
-
+    icon: "📋",
     title: "Meeting Action Items",
     desc: "Extract action items from transcript, create tasks for each, and send a summary email to stakeholders.",
     request: "Process this meeting transcript: Sprint planning discussed UI refresh (Alice), API migration (Bob), deadline Friday. Carol to update staging. David to review security. Send summary to team.",
     trigger: "meeting_action_items",
   },
   {
-
+    icon: "⚠️",
     title: "SLA Breach Response",
     desc: "Detect SLA breach, find delegate, reroute approval, and log audit trail for compliance.",
     request: "SLA breach detected for ticket PROD-4521 in Engineering department. The original assignee is on leave. Reroute and escalate appropriately.",
@@ -79,6 +79,16 @@ export default function LandingPage() {
           <span className="pulse-dot" style={{ background: "#10b981" }} />
           ET AI Hackathon 2026 — PS2: Agentic AI
         </div>
+      </div>
+
+      <div className="panel" style={{ padding: "24px 32px", marginBottom: 32, maxWidth: 900, width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div>
+          <h2 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--text-bright)", marginBottom: 4 }}>Manager Controlled Onboarding</h2>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>For structured, document-driven onboarding with validation</p>
+        </div>
+        <button className="btn-primary" onClick={() => router.push("/manager")}>
+          Open Manager Dashboard
+        </button>
       </div>
 
       <div className="scenario-grid">

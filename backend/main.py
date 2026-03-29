@@ -33,6 +33,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from routers.onboarding_router import router as onboarding_router
+app.include_router(onboarding_router)
+
 
 # ── Lifecycle ────────────────────────────────────────────────────────────────
 
@@ -44,6 +47,28 @@ async def startup():
 
 
 # ── Employees ────────────────────────────────────────────────────────────────
+
+from pydantic import BaseModel
+from typing import Optional
+
+class EmployeeCreate(BaseModel):
+    name: str
+    email: str
+    department: str = "General"
+    role: str = "Employee"
+    phone: Optional[str] = None
+    joiningDate: Optional[str] = None
+
+@app.post("/api/employees")
+async def create_employee(req: EmployeeCreate):
+    emp = db.get_employee_by_email(req.email)
+    if emp:
+        raise HTTPException(400, "Employee with this email already exists")
+    new_emp = db.create_employee(
+        name=req.name, email=req.email,
+        role=req.role, department=req.department
+    )
+    return new_emp
 
 @app.get("/api/employees")
 async def list_employees():

@@ -130,3 +130,52 @@ model AuditLog {
 
   @@map("audit_logs")
 }
+
+
+// ── Manager Configuration Layer (new) ──────────────────────────────────────
+
+enum SubmissionStatus {
+  PENDING
+  DOCUMENTS_SUBMITTED
+  DOCUMENTS_INCOMPLETE
+  VALIDATED
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  ESCALATED
+}
+
+model OnboardingConfig {
+  id                 Int      @id @default(autoincrement())
+  configName         String   @map("config_name")
+  department         String
+  requiredDocuments  Json     @map("required_documents")
+  requiredActions    Json     @map("required_actions")
+  approvalRequired   Boolean  @default(false) @map("approval_required")
+  escalationContact  String?  @map("escalation_contact")
+  deadlineDays       Int      @default(7) @map("deadline_days")
+  createdBy          String   @map("created_by")
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  submissions OnboardingSubmission[]
+
+  @@map("onboarding_configs")
+}
+
+model OnboardingSubmission {
+  id                   Int              @id @default(autoincrement())
+  configId             Int              @map("config_id")
+  employeeId           String           @map("employee_id")
+  workflowId           String?          @map("workflow_id")
+  submittedDocuments   Json?            @map("submitted_documents")
+  submittedDetails     Json?            @map("submitted_details")
+  documentsSubmittedAt DateTime?        @map("documents_submitted_at")
+  status               SubmissionStatus @default(PENDING)
+  createdAt            DateTime         @default(now()) @map("created_at")
+
+  config   OnboardingConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+
+  @@map("onboarding_submissions")
+}

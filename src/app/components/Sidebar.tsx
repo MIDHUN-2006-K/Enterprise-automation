@@ -1,10 +1,19 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const [searchParamsStr, setSearchParamsStr] = useState("");
+
+  useEffect(() => {
+    setSearchParamsStr(window.location.search);
+  }, [pathname]);
+
+  const isManager = pathname === "/manager";
+  const hasActiveTab = searchParamsStr.includes("tab=active");
   
   return (
     <nav style={{ width: 220, background: "var(--bg-secondary)", borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column" }}>
@@ -13,7 +22,9 @@ export default function Sidebar() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 4, padding: "0 12px" }}>
         <NavItem href="/" icon="•" label="Home" active={pathname === "/"} />
+        <NavItem href="/manager" icon="•" label="Manager Dashboard" active={isManager && !hasActiveTab} />
         <NavItem href="/employees" icon="•" label="Employees" active={pathname === "/employees"} />
+        <NavItem href="/employees/add" icon="•" label="Add Employee" active={pathname === "/employees/add"} />
         <NavItem href="/workflows" icon="•" label="Workflows" active={pathname?.startsWith("/workflows")} />
         <NavItem href="/audits" icon="•" label="Audit Logs" active={pathname === "/audits"} />
       </div>

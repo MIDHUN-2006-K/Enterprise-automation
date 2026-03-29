@@ -20,6 +20,37 @@ def init_db():
     dsn = dsn.strip().strip('"').strip("'")
     _pool = pool.SimpleConnectionPool(minconn=1, maxconn=10, dsn=dsn)
     print(f"[DB] Connected to PostgreSQL (pool: 1-10 connections)")
+    _run_migrations()
+
+
+def _run_migrations():
+    """Run safe, idempotent schema migrations."""
+    migrations = [
+        # Add required_fields JSONB column to onboarding_configs
+        """
+        DO $$
+        BEGIN
+            IF NOT EXISTS (
+                SELECT 1 FROM information_schema.columns
+                WHERE table_name = 'onboarding_configs' AND column_name = 'required_fields'
+            ) THEN
+                ALTER TABLE onboarding_configs ADD COLUMN required_fields JSONB DEFAULT '[]';
+            END IF;
+        END $$;
+        """,
+    ]
+    conn = _pool.getconn()
+    try:
+        cur = conn.cursor()
+        for sql in migrations:
+            cur.execute(sql)
+        conn.commit()
+        print("[DB] Migrations applied successfully")
+    except Exception as e:
+        conn.rollback()
+        print(f"[DB] Migration warning: {e}")
+    finally:
+        _pool.putconn(conn)
 
 
 @contextmanager
